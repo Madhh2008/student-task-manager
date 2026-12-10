@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="StudyFlow is your personal academic workspace for coursework, study sessions, and deadlines.">
+    <title>StudyFlow — Your personal academic workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#dashboard" aria-label="StudyFlow home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>study<span class="brand-accent">flow</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="#dashboard" data-route="dashboard"><span class="nav-icon" data-icon="grid"></span><span>Overview</span></a>
+          <a href="#tasks" data-route="tasks"><span class="nav-icon" data-icon="checkSquare"></span><span>My tasks</span><span class="nav-count" id="sidebar-task-count"></span></a>
+          <a href="#calendar" data-route="calendar"><span class="nav-icon" data-icon="calendar"></span><span>Calendar</span></a>
+          <a href="#focus" data-route="focus"><span class="nav-icon" data-icon="timer"></span><span>Focus room</span></a>
+        </nav>
+        <div class="sidebar-section-heading"><span>YOUR SPACE</span><button class="icon-button tiny" data-action="new-subject" aria-label="Add subject"><span data-icon="plus"></span></button></div>
+        <div id="sidebar-subjects" class="sidebar-subjects"></div>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-quote">
+          <span class="quote-sparkle" data-icon="sparkles"></span>
+          <p>Small steps every day add up to big results.</p>
+          <span class="quote-caption">A little progress is still progress.</span>
+        </div>
+        <a href="#settings" class="profile-link" data-route="settings">
+          <span class="avatar" id="sidebar-avatar">A</span>
+          <span class="profile-copy"><strong id="sidebar-name">Alex Morgan</strong><small id="sidebar-major">Computer Science</small></span>
+          <span class="profile-more" data-icon="chevrons"></span>
+        </a>
+      </aside>
+      <div class="mobile-backdrop" id="mobile-backdrop"></div>
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" data-action="menu" aria-label="Open menu"><span data-icon="menu"></span></button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box" tabindex="0" data-action="search-toggle"><span data-icon="search"></span><input id="global-search" type="search" placeholder="Search anything..." autocomplete="off"><kbd>⌘ K</kbd></label>
+            <button class="icon-button theme-button" data-action="theme" aria-label="Toggle color theme"><span data-icon="moon"></span></button>
+            <button class="icon-button notification-button" data-action="notifications" aria-label="Notifications"><span data-icon="bell"></span><i></i></button>
+            <button class="button button-primary top-new-task" data-action="new-task"><span data-icon="plus"></span> New task</button>
+          </div>
+        </header>
+        <div class="page-content" id="page-content"></div>
+      </main>
+    </div>
+    <dialog id="task-dialog" class="modal"></dialog>
+    <dialog id="subject-dialog" class="modal"></dialog>
+    <dialog id="confirm-dialog" class="modal confirm-modal"></dialog>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
